@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    <Color x:Key="Accent">#FF4500</Color>
+    <Color x:Key="AccentText">#FFB38F</Color>
+    <Color x:Key="Background">#121212</Color>
+    <Color x:Key="Surface">#1E1E1E</Color>
+    <Color x:Key="Navigation">#0A0A0A</Color>
+    <Color x:Key="BorderColor">#333333</Color>
+    <Color x:Key="Text">#FFFFFF</Color>
+    <Color x:Key="Muted">#ADB5BD</Color>
+    <Color x:Key="SelectedSurface">#2B211C</Color>
+    <Color x:Key="ErrorText">#FFB4AB</Color>
+    <Color x:Key="DangerText">#FF8A80</Color>
+    <Color x:Key="Badge">#2A2A2A</Color>
+    <Color x:Key="BadgeBorder">#444444</Color>
+</ResourceDictionary>

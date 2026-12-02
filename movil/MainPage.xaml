@@ -1,0 +1,252 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:vm="clr-namespace:Gestor_de_tracks_movil.ViewModels"
+             xmlns:models="clr-namespace:Gestor_de_tracks_movil.Models"
+             x:Class="Gestor_de_tracks_movil.MainPage" x:Name="Page"
+             x:DataType="vm:EstudioViewModel"
+             BackgroundColor="{StaticResource Background}" Title="Gestor de Tracks">
+    <ContentPage.BindingContext>
+        <vm:EstudioViewModel x:Name="ViewModel" />
+    </ContentPage.BindingContext>
+    <ContentPage.Resources>
+        <toolkit:InvertedBoolConverter x:Key="Not" />
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*,Auto" MaximumWidthRequest="760" HorizontalOptions="Fill">
+        <!-- Barra de navegación del escritorio: /// AUDIO WORKSPACE con línea naranja. -->
+        <Grid BackgroundColor="{StaticResource Navigation}" Padding="20,16" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <Label VerticalOptions="Center" FontSize="18" FontAttributes="Bold" CharacterSpacing="1" SemanticProperties.HeadingLevel="Level1"
+                   SemanticProperties.Description="Gestor de Tracks, audio workspace">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="/// " TextColor="{StaticResource Accent}" />
+                        <Span Text="AUDIO WORKSPACE" />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+            <Image Grid.Column="1" Source="studio_mark.svg" HeightRequest="30" WidthRequest="30" SemanticProperties.Description="Icono de Gestor de Tracks" />
+            <BoxView Grid.ColumnSpan="2" Color="{StaticResource Accent}" HeightRequest="2" VerticalOptions="End" Margin="-20,0,-20,-16" />
+        </Grid>
+
+        <!-- Catálogo de proyectos: una sola CollectionView es propietaria del desplazamiento. -->
+        <CollectionView Grid.Row="1" ItemsSource="{Binding PistasFiltradas}" SelectionMode="None"
+                        VerticalScrollBarVisibility="Always" ItemSizingStrategy="MeasureAllItems">
+            <CollectionView.Header>
+                <VerticalStackLayout Padding="20,18,20,4" Spacing="14">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <Border Style="{StaticResource Panel}" Padding="0">
+                            <Grid ColumnDefinitions="4,*">
+                                <BoxView Color="{StaticResource Accent}" />
+                                <VerticalStackLayout Grid.Column="1" Padding="14,10" Spacing="0">
+                                    <Label Text="PISTAS EN RACK" FontSize="11" CharacterSpacing="1" TextColor="{StaticResource Muted}" />
+                                    <Label Text="{Binding TotalPistas}" FontSize="38" FontAttributes="Bold" TextColor="{StaticResource Accent}"
+                                           SemanticProperties.Description="{Binding TotalPistas, StringFormat='{0} pistas en rack'}" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                        <Button Grid.Column="1" Text="+ NUEVA SESIÓN" Command="{Binding NuevaPistaCommand}" Style="{StaticResource PrimaryButton}"
+                                VerticalOptions="Center" Padding="16,12" SemanticProperties.Description="Nueva sesión" />
+                    </Grid>
+
+                    <!-- Géneros (barra lateral del escritorio): varias casillas combinadas con la búsqueda. -->
+                    <Border Style="{StaticResource Panel}" Padding="14,12">
+                        <VerticalStackLayout Spacing="8">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout VerticalOptions="Center">
+                                    <Label Text="Géneros" FontSize="16" FontAttributes="Bold" SemanticProperties.HeadingLevel="Level2" />
+                                    <Label Text="Filtra tu biblioteca" Style="{StaticResource Caption}" />
+                                </VerticalStackLayout>
+                                <Button Grid.Column="1" Text="Limpiar" Command="{Binding LimpiarGenerosCommand}" IsVisible="{Binding HayGenerosSeleccionados}"
+                                        Style="{StaticResource QuietButton}" SemanticProperties.Description="Limpiar filtros de género" />
+                            </Grid>
+                            <FlexLayout Wrap="Wrap" BindableLayout.ItemsSource="{Binding FiltrosGenero}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:FiltroGenero">
+                                        <Border Style="{StaticResource Chip}" SemanticProperties.Description="{Binding Descripcion}">
+                                            <Border.Triggers>
+                                                <DataTrigger TargetType="Border" Binding="{Binding Seleccionado}" Value="True">
+                                                    <Setter Property="Stroke" Value="{StaticResource Accent}" />
+                                                    <Setter Property="BackgroundColor" Value="{StaticResource SelectedSurface}" />
+                                                </DataTrigger>
+                                            </Border.Triggers>
+                                            <Border.GestureRecognizers>
+                                                <TapGestureRecognizer Command="{Binding Source={x:Reference Page}, Path=BindingContext.AlternarGeneroCommand}" CommandParameter="{Binding .}" />
+                                            </Border.GestureRecognizers>
+                                            <HorizontalStackLayout Spacing="6" VerticalOptions="Center">
+                                                <Label Text="✓" TextColor="{StaticResource AccentText}" IsVisible="{Binding Seleccionado}" VerticalOptions="Center" />
+                                                <Label Text="{Binding Nombre}" VerticalOptions="Center" />
+                                                <Label Text="{Binding Cantidad}" FontSize="12" TextColor="{StaticResource Muted}" VerticalOptions="Center" />
+                                            </HorizontalStackLayout>
+                                        </Border>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </FlexLayout>
+                            <Label Text="Los géneros aparecerán al guardar tu primera pista." Style="{StaticResource Caption}"
+                                   IsVisible="{Binding HayFiltrosGenero, Converter={StaticResource Not}}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <SearchBar Text="{Binding Busqueda}" Placeholder="Buscar pista por título o artista..." TextColor="{StaticResource Text}"
+                               PlaceholderColor="{StaticResource Muted}" BackgroundColor="{StaticResource Surface}" CancelButtonColor="{StaticResource AccentText}"
+                               SemanticProperties.Description="Buscar pista por título o artista" />
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                        <ActivityIndicator IsRunning="{Binding Cargando}" IsVisible="{Binding Cargando}" Color="{StaticResource Accent}" HeightRequest="16" WidthRequest="16" />
+                        <Label Grid.Column="1" Text="{Binding EstadoCatalogo}" Style="{StaticResource Caption}" VerticalOptions="Center" />
+                        <Button Grid.Column="2" Text="Limpiar búsqueda" Command="{Binding LimpiarBusquedaCommand}" IsVisible="{Binding HayBusqueda}"
+                                Style="{StaticResource QuietButton}" FontSize="12" />
+                    </Grid>
+                    <Button Text="Reintentar" Command="{Binding RecargarCommand}" IsVisible="{Binding CargaFallida}" Style="{StaticResource OutlineButton}" HorizontalOptions="Start" />
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Catálogo de Proyectos" FontSize="17" TextColor="{StaticResource Muted}" SemanticProperties.HeadingLevel="Level2" />
+                        <BoxView Color="{StaticResource BorderColor}" HeightRequest="1" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </CollectionView.Header>
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Padding="24,36" Spacing="10">
+                    <Label Text="🎙" FontSize="44" Opacity="0.25" HorizontalOptions="Center" />
+                    <Label Text="{Binding Source={x:Reference Page}, Path=BindingContext.MensajeVacio}" TextColor="{StaticResource Muted}" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Pista">
+                    <Border Style="{StaticResource Panel}" Margin="20,6" Padding="0">
+                        <Border.Triggers>
+                            <DataTrigger TargetType="Border" Binding="{Binding EsActual}" Value="True">
+                                <Setter Property="Stroke" Value="{StaticResource Accent}" />
+                            </DataTrigger>
+                        </Border.Triggers>
+                        <VerticalStackLayout>
+                            <VerticalStackLayout Padding="14,14,14,10" Spacing="6">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                    <Label Text="{Binding Titulo}" FontSize="18" FontAttributes="Bold" LineBreakMode="WordWrap" />
+                                    <Border Grid.Column="1" Style="{StaticResource Badge}" VerticalOptions="Start">
+                                        <Label Text="{Binding Fase}" FontSize="11" TextColor="#CCCCCC" />
+                                    </Border>
+                                </Grid>
+                                <Label Text="{Binding Artista}" FontSize="14" TextColor="{StaticResource Muted}" />
+                                <Label FontSize="13">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="Género: " TextColor="{StaticResource AccentText}" />
+                                            <Span Text="{Binding GeneroTexto}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10" Margin="0,4">
+                                    <Button Text="{Binding BotonAudioTexto}" IsVisible="{Binding TieneAudio}" Style="{StaticResource OutlineButton}" FontSize="13"
+                                            Command="{Binding Source={x:Reference Page}, Path=BindingContext.ReproducirPistaCommand}" CommandParameter="{Binding .}"
+                                            SemanticProperties.Description="{Binding BotonAudioDescripcion}">
+                                        <Button.Triggers>
+                                            <DataTrigger TargetType="Button" Binding="{Binding EsActual}" Value="True">
+                                                <Setter Property="BorderColor" Value="{StaticResource Accent}" />
+                                                <Setter Property="TextColor" Value="{StaticResource AccentText}" />
+                                            </DataTrigger>
+                                        </Button.Triggers>
+                                    </Button>
+                                    <Label Grid.Column="1" Text="{Binding AudioTexto}" FontSize="12" TextColor="{StaticResource Muted}" VerticalOptions="Center" LineBreakMode="MiddleTruncation">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding TieneAudio}" Value="False">
+                                                <Setter Property="Grid.Column" Value="0" />
+                                                <Setter Property="Grid.ColumnSpan" Value="2" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                </Grid>
+                                <HorizontalStackLayout Spacing="6" SemanticProperties.Description="{Binding CalificacionDescripcion}">
+                                    <Label Text="Calificación:" FontSize="13" VerticalOptions="Center" />
+                                    <Label Text="{Binding Estrellas}" FontSize="15" TextColor="{StaticResource Accent}" VerticalOptions="Center" />
+                                    <Label Text="{Binding CalificacionTexto}" FontSize="12" TextColor="{StaticResource Muted}" VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                                <Label Text="{Binding Comentario}" IsVisible="{Binding TieneComentario}" FontSize="12" TextColor="{StaticResource Muted}"
+                                       MaxLines="1" LineBreakMode="TailTruncation" />
+                            </VerticalStackLayout>
+                            <BoxView Color="{StaticResource BorderColor}" HeightRequest="1" />
+                            <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="8" Padding="14,10">
+                                <Button Text="Ver detalles" Style="{StaticResource OutlineButton}" FontSize="12"
+                                        Command="{Binding Source={x:Reference Page}, Path=BindingContext.VerDetalleCommand}" CommandParameter="{Binding .}"
+                                        SemanticProperties.Description="{Binding Titulo, StringFormat='Ver detalles de {0}'}" />
+                                <Button Grid.Column="1" Text="Editar" Style="{StaticResource OutlineButton}" FontSize="12"
+                                        Command="{Binding Source={x:Reference Page}, Path=BindingContext.EditarPistaCommand}" CommandParameter="{Binding .}"
+                                        SemanticProperties.Description="{Binding Titulo, StringFormat='Editar {0}'}" />
+                                <Button Grid.Column="2" Text="Eliminar" Style="{StaticResource DangerButton}" FontSize="12" HorizontalOptions="End"
+                                        Command="{Binding Source={x:Reference Page}, Path=BindingContext.EliminarPistaCommand}" CommandParameter="{Binding .}"
+                                        SemanticProperties.Description="{Binding Titulo, StringFormat='Eliminar {0}'}" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.Footer>
+                <BoxView HeightRequest="16" Color="Transparent" />
+            </CollectionView.Footer>
+        </CollectionView>
+
+        <!-- Reproductor de la pista elegida (reproductor.js): avance, tiempos, volumen, silencio y error. -->
+        <Grid Grid.Row="2">
+            <!-- No usar IsVisible=False: necesita su handler nativo. -->
+            <toolkit:MediaElement x:Name="MediaPlayer" HeightRequest="1" WidthRequest="1" HorizontalOptions="Start" VerticalOptions="Start"
+                                  InputTransparent="True" ShouldAutoPlay="False" ShouldShowPlaybackControls="False"
+                                  ShouldLoopPlayback="False" ShouldKeepScreenOn="False" />
+            <Grid RowDefinitions="2,Auto" BackgroundColor="{StaticResource Navigation}" IsVisible="{Binding HayPistaActual}">
+                <BoxView Color="{StaticResource Accent}" />
+                <VerticalStackLayout Grid.Row="1" Padding="16,10,16,12" Spacing="6">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <VerticalStackLayout VerticalOptions="Center" Spacing="1">
+                            <Label Text="{Binding TituloActual}" FontSize="16" FontAttributes="Bold" MaxLines="1" LineBreakMode="TailTruncation" />
+                            <Label FontSize="12" TextColor="{StaticResource Muted}" MaxLines="1" LineBreakMode="TailTruncation">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="{Binding EstadoAudio}" TextColor="{StaticResource AccentText}" />
+                                        <Span Text=" · " />
+                                        <Span Text="{Binding ArtistaActual}" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                        </VerticalStackLayout>
+                        <Button Grid.Column="1" Text="✕" Command="{Binding CerrarReproductorCommand}" Style="{StaticResource QuietButton}" FontSize="16"
+                                SemanticProperties.Description="Cerrar reproductor" />
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                        <Grid WidthRequest="52" HeightRequest="52" VerticalOptions="Center">
+                            <Button Text="{Binding IconoReproducir}" Command="{Binding ReproducirPausarCommand}" Style="{StaticResource PrimaryButton}"
+                                    FontSize="20" Padding="0" CornerRadius="26" SemanticProperties.Description="{Binding DescripcionReproducir}" />
+                            <ActivityIndicator IsRunning="{Binding Abriendo}" IsVisible="{Binding Abriendo}" Color="{StaticResource Navigation}"
+                                               HeightRequest="22" WidthRequest="22" InputTransparent="True" />
+                        </Grid>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="0">
+                            <Slider x:Name="SeekSlider" Minimum="0" Maximum="{Binding AvanceMaximo}"
+                                    IsEnabled="{Binding PuedeAvanzar}" DragStarted="OnSeekStarted" DragCompleted="OnSeekCompleted"
+                                    ValueChanged="OnSeekValueChanged" SemanticProperties.Description="{Binding TituloActual, StringFormat='Posición del audio de {0}'}"
+                                    MinimumTrackColor="{StaticResource Accent}" MaximumTrackColor="{StaticResource BorderColor}" ThumbColor="{StaticResource Accent}" />
+                            <Grid ColumnDefinitions="*,Auto" Padding="4,0">
+                                <Label Text="{Binding PosicionTexto}" Style="{StaticResource Caption}" />
+                                <Label Grid.Column="1" Text="{Binding DuracionTexto}" Style="{StaticResource Caption}" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                        <Button Text="{Binding SilenciarTexto}" Command="{Binding SilenciarCommand}" Style="{StaticResource OutlineButton}" FontSize="12" />
+                        <Slider Grid.Column="1" Minimum="0" Maximum="1" Value="{Binding Volumen, Mode=TwoWay}" VerticalOptions="Center"
+                                MinimumTrackColor="{StaticResource Accent}" MaximumTrackColor="{StaticResource BorderColor}" ThumbColor="{StaticResource Accent}"
+                                SemanticProperties.Description="{Binding TituloActual, StringFormat='Volumen de {0}'}" />
+                        <Label Grid.Column="2" Text="{Binding VolumenTexto}" WidthRequest="40" HorizontalTextAlignment="End" Style="{StaticResource Caption}" VerticalOptions="Center" />
+                    </Grid>
+                    <VerticalStackLayout IsVisible="{Binding HayErrorAudio}" Spacing="4">
+                        <Label Text="{Binding ErrorAudio}" TextColor="{StaticResource ErrorText}" FontSize="13" />
+                        <HorizontalStackLayout Spacing="8">
+                            <Button Text="Reintentar" Command="{Binding ReintentarAudioCommand}" Style="{StaticResource OutlineButton}" FontSize="12" />
+                            <Button Text="Reemplazar audio" Command="{Binding EditarPistaActualCommand}" Style="{StaticResource QuietButton}" FontSize="12" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>

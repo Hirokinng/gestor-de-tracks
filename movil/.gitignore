@@ -1,0 +1,6 @@
+# Compilaciones y cachés de .NET / Visual Studio
+bin/
+obj/
+.vs/
+.nuget/
+*.csproj.user

@@ -29,3 +29,20 @@ jobs:
         run: npm run test:api
       - name: Verificar versión y enlace de descarga documentado
         run: npm run verify:release
+
+  movil:
+    name: App móvil (.NET MAUI) / comprobaciones de lógica
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: movil
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+      - name: Preparar .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: movil/global.json
+      - name: Probar reglas, biblioteca SQLite, formulario, catálogo y reproductor
+        run: dotnet run --project tests/Comprobaciones

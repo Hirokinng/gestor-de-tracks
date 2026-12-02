@@ -1,0 +1,12 @@
+﻿Los archivos song1.mp3, song2.mp3 y song3.mp3 contienen tres composiciones
+sintéticas originales de 30 segundos, generadas para esta práctica.
+No utilizan grabaciones, canciones comerciales ni samples de terceros.
+
+song1.mp3: Luz de estudio / Sesiones Hiro / Ambient
+song2.mp3: Pulso naranja / Sesiones Hiro / Electrónica
+song3.mp3: Después de la toma / Sesiones Hiro / Lo-fi
+
+Formato: MPEG-1 Layer III, 44.1 kHz, mono, 128 kb/s.
+Build Action: MauiAsset, definida para Resources/Raw/** en el .csproj.
+Origen reproducible: scripts/generate_audio.py. LAME se utiliza únicamente
+para generar los archivos; la aplicación móvil no depende de esa herramienta.
