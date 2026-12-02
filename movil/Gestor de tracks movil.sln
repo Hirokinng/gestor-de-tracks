@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37710.0 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Gestor de tracks movil", "Gestor de tracks movil.csproj", "{BCBD3198-79EF-41DD-87E1-78D3C4AAAE62}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BCBD3198-79EF-41DD-87E1-78D3C4AAAE62}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BCBD3198-79EF-41DD-87E1-78D3C4AAAE62}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BCBD3198-79EF-41DD-87E1-78D3C4AAAE62}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BCBD3198-79EF-41DD-87E1-78D3C4AAAE62}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {E40B0259-90CD-41A9-B6B4-4842BDF7C67A}
+	EndGlobalSection
+EndGlobal

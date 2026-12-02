@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Gestor_de_tracks_movil.ViewModels"
+             x:Class="Gestor_de_tracks_movil.Views.FormularioPistaPage" x:Name="FormPage"
+             x:DataType="vm:FormularioPistaViewModel"
+             BackgroundColor="{StaticResource Background}" Title="{Binding TituloPagina}">
+    <Grid RowDefinitions="Auto,*,Auto" MaximumWidthRequest="760" HorizontalOptions="Fill">
+        <Grid BackgroundColor="{StaticResource Navigation}" Padding="20,12" ColumnDefinitions="*,Auto">
+            <Label Text="{Binding TituloPagina}" FontSize="20" FontAttributes="Bold" VerticalOptions="Center" SemanticProperties.HeadingLevel="Level1" />
+            <Button Grid.Column="1" Text="✕" Command="{Binding CancelarCommand}" IsEnabled="{Binding Disponible}" Style="{StaticResource QuietButton}"
+                    FontSize="18" SemanticProperties.Description="Cerrar" />
+            <BoxView Grid.ColumnSpan="2" Color="{StaticResource Accent}" HeightRequest="2" VerticalOptions="End" Margin="-20,0,-20,-12" />
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20,16" Spacing="18" IsEnabled="{Binding Disponible}">
+                <Border IsVisible="{Binding HayErrorFormulario}" Stroke="{StaticResource ErrorText}" BackgroundColor="#3A1E1E" StrokeShape="RoundRectangle 6" Padding="12">
+                    <Label Text="{Binding ErrorFormulario}" TextColor="{StaticResource ErrorText}" />
+                </Border>
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Style="{StaticResource FieldLabel}">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="Título de la pista " />
+                                <Span Text="(opcional)" TextColor="{StaticResource Muted}" FontAttributes="None" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    <Entry Text="{Binding Titulo}" Placeholder="{Binding TituloMarcador}" SemanticProperties.Description="Título de la pista, opcional" />
+                    <Label Text="Si lo dejas vacío, se usará el nombre del audio. Una sesión nueva sin audio se guarda como «Sin título»." Style="{StaticResource Caption}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Artista / Banda" Style="{StaticResource FieldLabel}" />
+                    <Entry Text="{Binding Artista}" SemanticProperties.Description="Artista o banda, obligatorio" />
+                    <Label Text="{Binding ErrorArtista}" IsVisible="{Binding HayErrorArtista}" Style="{StaticResource FieldError}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Género Musical" Style="{StaticResource FieldLabel}" />
+                    <Entry Text="{Binding Genero}" Placeholder="Selecciona o escribe un género" SemanticProperties.Description="Género Musical, obligatorio" />
+                    <Label Text="{Binding ErrorGenero}" IsVisible="{Binding HayErrorGenero}" Style="{StaticResource FieldError}" />
+                    <Label Text="{Binding AyudaGenero}" Style="{StaticResource Caption}" />
+                    <FlexLayout Wrap="Wrap" BindableLayout.ItemsSource="{Binding SugerenciasGenero}" IsVisible="{Binding HaySugerencias}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <Border Style="{StaticResource Chip}" SemanticProperties.Description="{Binding ., StringFormat='Usar el género {0}'}">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Source={x:Reference FormPage}, Path=BindingContext.ElegirGeneroCommand}" CommandParameter="{Binding .}" />
+                                    </Border.GestureRecognizers>
+                                    <Label Text="{Binding .}" VerticalOptions="Center" />
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </FlexLayout>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Fase del Proyecto" Style="{StaticResource FieldLabel}" />
+                    <Picker Title="Fase del Proyecto" ItemsSource="{Binding Fases}" SelectedItem="{Binding Fase}" SemanticProperties.Description="Fase del Proyecto" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Style="{StaticResource FieldLabel}">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="Archivo de Audio " />
+                                <Span Text="(opcional)" TextColor="{StaticResource Muted}" FontAttributes="None" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    <Border Style="{StaticResource Panel}" Padding="12">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="{Binding AudioTexto}" LineBreakMode="MiddleTruncation" />
+                            <HorizontalStackLayout Spacing="8">
+                                <Button Text="{Binding ElegirAudioTexto}" Command="{Binding ElegirAudioCommand}" Style="{StaticResource OutlineButton}" />
+                                <Button Text="Quitar selección" Command="{Binding QuitarAudioCommand}" IsVisible="{Binding HayAudioElegido}" Style="{StaticResource QuietButton}" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+                    <Label Text="Se guarda una copia en la biblioteca de la app; el archivo original no cambia." Style="{StaticResource Caption}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Calificación (1 al 5)" Style="{StaticResource FieldLabel}" />
+                    <HorizontalStackLayout Spacing="4">
+                        <HorizontalStackLayout BindableLayout.ItemsSource="{Binding OpcionesCalificacion}" Spacing="2">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:OpcionCalificacion">
+                                    <Button Text="★" FontSize="24" WidthRequest="48" HeightRequest="48" Padding="0" BackgroundColor="Transparent"
+                                            TextColor="{StaticResource BorderColor}" SemanticProperties.Description="{Binding Descripcion}"
+                                            Command="{Binding Source={x:Reference FormPage}, Path=BindingContext.CalificarCommand}" CommandParameter="{Binding .}">
+                                        <Button.Triggers>
+                                            <DataTrigger TargetType="Button" Binding="{Binding Activa}" Value="True">
+                                                <Setter Property="TextColor" Value="{StaticResource Accent}" />
+                                            </DataTrigger>
+                                        </Button.Triggers>
+                                    </Button>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </HorizontalStackLayout>
+                        <Label Text="{Binding CalificacionTexto}" Style="{StaticResource Caption}" VerticalOptions="Center" Margin="8,0,0,0" />
+                    </HorizontalStackLayout>
+                    <Label Text="{Binding ErrorCalificacion}" IsVisible="{Binding HayErrorCalificacion}" Style="{StaticResource FieldError}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Style="{StaticResource FieldLabel}">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="Comentario " />
+                                <Span Text="(opcional)" TextColor="{StaticResource Muted}" FontAttributes="None" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    <Editor Text="{Binding Comentario}" Placeholder="Notas sobre la sesión..." AutoSize="TextChanges" MinimumHeightRequest="110"
+                            SemanticProperties.Description="Comentario, opcional" />
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="12" Padding="20,10,20,14" BackgroundColor="{StaticResource Navigation}">
+            <Button Text="Cancelar" Command="{Binding CancelarCommand}" IsEnabled="{Binding Disponible}" />
+            <Button Grid.Column="1" Text="{Binding GuardarTexto}" Command="{Binding GuardarCommand}" IsEnabled="{Binding Disponible}" Style="{StaticResource PrimaryButton}" />
+        </Grid>
+    </Grid>
+</ContentPage>

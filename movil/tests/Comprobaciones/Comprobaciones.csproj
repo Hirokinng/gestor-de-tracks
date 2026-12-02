@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Helpers/ObservableObject.cs" Link="App/ObservableObject.cs" />
+    <Compile Include="../../Models/*.cs" LinkBase="App" />
+    <Compile Include="../../Services/Biblioteca.cs" Link="App/Biblioteca.cs" />
+    <Compile Include="../../Services/IServicioUi.cs" Link="App/IServicioUi.cs" />
+    <Compile Include="../../ViewModels/FiltroGenero.cs" Link="App/FiltroGenero.cs" />
+    <Compile Include="../../ViewModels/FormularioPistaViewModel.cs" Link="App/FormularioPistaViewModel.cs" />
+    <Compile Include="../../ViewModels/EstudioViewModel.cs" Link="App/EstudioViewModel.cs" />
+    <Using Include="Microsoft.Maui.Controls" />
+    <PackageReference Include="sqlite-net-pcl" Version="1.9.172" />
+    <PackageReference Include="SQLitePCLRaw.bundle_green" Version="2.1.10" />
+  </ItemGroup>
+</Project>

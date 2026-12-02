@@ -21,6 +21,8 @@
 - **Biblioteca local:** SQLite y copias de audio independientes para cada usuario y equipo.
 - **Interfaz en español:** tema oscuro, acentos naranja y diálogos con navegación por teclado.
 
+**Versión móvil:** la carpeta [`movil/`](movil/README.md) contiene una adaptación para Android con .NET MAUI que cumple las mismas funciones y usa el mismo esquema de biblioteca SQLite.
+
 Una vez instalada, la aplicación funciona sin conexión a internet y guarda la biblioteca en tu equipo. Se abre en su propia ventana y gestiona automáticamente su servicio local.
 
 ## Instalar en Windows
@@ -128,6 +130,7 @@ gestor-de-tracks/
 ├── build/               # Configuración del instalador NSIS
 ├── docs/                # Documentación y capturas
 ├── models/Pista.js      # Validación y fases de producción
+├── movil/               # Versión móvil (.NET MAUI) para Android
 ├── public/              # Interfaz, estilos, diálogos e iconos
 ├── scripts/             # Herramientas para generar los iconos
 ├── tests/               # Pruebas de API, interfaz y aplicación empaquetada

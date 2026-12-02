@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:Gestor_de_tracks_movil.Models"
+             x:Class="Gestor_de_tracks_movil.Views.DetallePistaPage"
+             x:DataType="models:Pista"
+             BackgroundColor="{StaticResource Background}" Title="{Binding Titulo}">
+    <Grid RowDefinitions="Auto,*,Auto" MaximumWidthRequest="760" HorizontalOptions="Fill">
+        <Grid BackgroundColor="{StaticResource Navigation}" Padding="20,12" ColumnDefinitions="*,Auto">
+            <Label Text="{Binding Titulo}" FontSize="20" FontAttributes="Bold" VerticalOptions="Center" LineBreakMode="WordWrap"
+                   SemanticProperties.HeadingLevel="Level1" />
+            <Button Grid.Column="1" Text="✕" Clicked="OnCloseClicked" Style="{StaticResource QuietButton}" FontSize="18" SemanticProperties.Description="Cerrar" />
+            <BoxView Grid.ColumnSpan="2" Color="{StaticResource Accent}" HeightRequest="2" VerticalOptions="End" Margin="-20,0,-20,-12" />
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20,18" Spacing="14">
+                <Grid ColumnDefinitions="110,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="12" ColumnSpacing="8">
+                    <Label Text="Artista:" TextColor="{StaticResource Muted}" />
+                    <Label Grid.Column="1" Text="{Binding Artista}" />
+                    <Label Grid.Row="1" Text="Género:" TextColor="{StaticResource Muted}" />
+                    <Label Grid.Row="1" Grid.Column="1" Text="{Binding GeneroTexto}" />
+                    <Label Grid.Row="2" Text="Fase:" TextColor="{StaticResource Muted}" />
+                    <Label Grid.Row="2" Grid.Column="1" Text="{Binding Fase}" />
+                    <Label Grid.Row="3" Text="Calificación:" TextColor="{StaticResource Muted}" />
+                    <HorizontalStackLayout Grid.Row="3" Grid.Column="1" Spacing="6" SemanticProperties.Description="{Binding CalificacionDescripcion}">
+                        <Label Text="{Binding Estrellas}" TextColor="{StaticResource Accent}" FontSize="16" />
+                        <Label Text="{Binding CalificacionTexto}" TextColor="{StaticResource Muted}" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                    <Label Grid.Row="4" Text="Audio:" TextColor="{StaticResource Muted}" />
+                    <Label Grid.Row="4" Grid.Column="1" Text="{Binding AudioTexto}" LineBreakMode="WordWrap" />
+                </Grid>
+                <BoxView Color="{StaticResource BorderColor}" HeightRequest="1" />
+                <Label Text="Comentario:" TextColor="{StaticResource Muted}" />
+                <Label Text="{Binding ComentarioTexto}" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Grid Grid.Row="2" Padding="20,10,20,14" BackgroundColor="{StaticResource Navigation}">
+            <Button Text="Cerrar" Clicked="OnCloseClicked" />
+        </Grid>
+    </Grid>
+</ContentPage>
