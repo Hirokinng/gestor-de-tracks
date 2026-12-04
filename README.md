@@ -2,9 +2,9 @@
   <img src="public/icon.png" alt="Icono de Gestor de Tracks" width="96" height="96">
   <h1>Gestor de Tracks</h1>
   <p><strong>Tu biblioteca de sesiones, de la composición al máster.</strong></p>
-  <p>Organiza pistas, escucha tus audios y sigue el avance de cada proyecto musical desde una aplicación de escritorio para Windows.</p>
-  <p><strong>Aplicación de escritorio para Windows</strong> · <strong>Biblioteca local</strong> · <strong>Uso sin conexión</strong></p>
-  <p><a href="#instalar-en-windows">Instalar en Windows</a> · <a href="#funciones">Funciones</a> · <a href="#estructura">Estructura</a> · <a href="docs/datos-locales.md">Datos y respaldos</a></p>
+  <p>Organiza pistas, escucha tus audios y sigue el avance de cada proyecto musical desde una aplicación de escritorio para Windows o desde tu teléfono Android.</p>
+  <p><strong>Windows</strong> · <strong>Android</strong> · <strong>Biblioteca local</strong> · <strong>Uso sin conexión</strong></p>
+  <p><a href="#instalar-en-windows">Instalar en Windows</a> · <a href="#versión-móvil-android">Instalar en Android</a> · <a href="#funciones">Funciones</a> · <a href="#estructura">Estructura</a> · <a href="docs/datos-locales.md">Datos y respaldos</a></p>
 </div>
 
 ![Catálogo de Gestor de Tracks con una sesión de ejemplo](docs/images/catalogo.png)
@@ -21,7 +21,7 @@
 - **Biblioteca local:** SQLite y copias de audio independientes para cada usuario y equipo.
 - **Interfaz en español:** tema oscuro, acentos naranja y diálogos con navegación por teclado.
 
-**Versión móvil:** la carpeta [`movil/`](movil/README.md) contiene una adaptación para Android con .NET MAUI que cumple las mismas funciones y usa el mismo esquema de biblioteca SQLite.
+**Versión móvil:** la carpeta [`movil/`](movil/README.md) contiene una adaptación para Android con .NET MAUI que cumple las mismas funciones y usa el mismo esquema de biblioteca SQLite. [Descarga el APK](#versión-móvil-android).
 
 Una vez instalada, la aplicación funciona sin conexión a internet y guarda la biblioteca en tu equipo. Se abre en su propia ventana y gestiona automáticamente su servicio local.
 
@@ -53,6 +53,32 @@ El instalador incluye el entorno de ejecución. Si prefieres trabajar con el có
 Este enlace descarga la versión estable anterior, que todavía no incluye las mejoras de esta feature.
 
 La aplicación instalada incluye su entorno de ejecución: para utilizarla solo necesitas Windows. No requiere instalar Node.js, npm o Git, abrir una terminal ni configurar una base de datos.
+
+## Versión móvil (Android)
+
+### Descargar la versión móvil 1.0.0
+
+[**Descargar Gestor de Tracks móvil 1.0.0 para Android (.apk)**](https://github.com/Hirokinng/gestor-de-tracks/releases/download/movil-v1.0.0/Gestor.de.Tracks-1.0.0.apk)
+
+La app móvil lleva Gestor de Tracks al teléfono con .NET MAUI. Incluye:
+
+- el catálogo de sesiones con búsqueda;
+- las fases de producción;
+- audios por pista con un reproductor fijo abajo;
+- géneros con filtros;
+- valoración y notas.
+
+Funciona sin conexión y guarda su biblioteca en la carpeta privada de la app, con el mismo esquema SQLite que el escritorio. Es una **versión de pruebas** de la rama `mejora/app-movil`, todavía no integrada en `main`. Consulta sus [notas y archivos de descarga](https://github.com/Hirokinng/gestor-de-tracks/releases/tag/movil-v1.0.0), incluida la huella SHA-256.
+
+1. Abre el enlace anterior desde el teléfono, o descarga el APK en el ordenador y cópialo al teléfono.
+2. Ábrelo desde Descargas. Si Android lo pide, permite **Instalar apps desconocidas** para el navegador o el gestor de archivos que uses.
+3. Abre **Gestor de Tracks** desde el cajón de aplicaciones y crea tu primera sesión con **+ NUEVA SESIÓN**.
+
+Requiere Android 5.0 o posterior. Cada APK se compila con GitHub Actions desde el código de la etiqueta `movil-v*`. Antes de publicarlo, se instala y se abre en un emulador Android 14.
+
+> **Biblioteca independiente.** La biblioteca del teléfono no se sincroniza con la del escritorio. Desinstalar la app borra su biblioteca. Esta primera versión está firmada con una clave de depuración: para instalar una versión futura firmada con la clave definitiva tendrás que desinstalarla antes.
+
+El código, la arquitectura y cómo compilarla con Visual Studio están en [`movil/README.md`](movil/README.md).
 
 ## Actualizar conservando tu biblioteca
 
@@ -126,7 +152,7 @@ El instalador se genera en `release-local-1.3.2/`. Los ejecutables se distribuye
 
 ```text
 gestor-de-tracks/
-├── .github/workflows/    # Verificación automática de la API
+├── .github/workflows/    # Verificación automática y compilación del APK de Android
 ├── build/               # Configuración del instalador NSIS
 ├── docs/                # Documentación y capturas
 ├── models/Pista.js      # Validación y fases de producción
