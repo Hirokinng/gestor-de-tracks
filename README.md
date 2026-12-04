@@ -74,7 +74,7 @@ Funciona sin conexión y guarda su biblioteca en la carpeta privada de la app, c
 2. Ábrelo desde Descargas. Si Android lo pide, permite **Instalar apps desconocidas** para el navegador o el gestor de archivos que uses.
 3. Abre **Gestor de Tracks** desde el cajón de aplicaciones y crea tu primera sesión con **+ NUEVA SESIÓN**.
 
-Requiere Android 5.0 o posterior. Cada APK se compila con GitHub Actions desde el código de la etiqueta `movil-v*`. Antes de publicarlo, se instala y se abre en un emulador Android 14.
+Requiere Android 5.0 o posterior. Cada APK se compila con GitHub Actions desde el código de su versión. Antes de publicarlo, se instala y se abre en un emulador Android 14.
 
 > **Biblioteca independiente.** La biblioteca del teléfono no se sincroniza con la del escritorio. Desinstalar la app borra su biblioteca. Esta primera versión está firmada con una clave de depuración: para instalar una versión futura firmada con la clave definitiva tendrás que desinstalarla antes.
 

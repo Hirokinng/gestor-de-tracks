@@ -55,7 +55,7 @@ En cada push a `mejora/app-movil` que toque `movil/**`, el APK queda como artefa
 
 1. Sube `ApplicationDisplayVersion` y `ApplicationVersion` en `Gestor de tracks movil.csproj`.
 2. Actualiza el enlace de descarga de este README y del principal.
-3. Crea y sube la etiqueta `movil-vX.Y.Z`, con la misma versión. El flujo publica el APK y su `SHA256SUMS` en GitHub Releases como versión de pruebas.
+3. Haz push a `mejora/app-movil`, o sube la etiqueta `movil-vX.Y.Z`. Si esa versión todavía no tiene release, el flujo la crea con su etiqueta, el APK y su `SHA256SUMS` como versión de pruebas, y solo después de que pase la prueba en el emulador.
 
 **Firma.** Sin secretos configurados, el APK se firma con una clave de depuración, distinta en cada compilación. Para que las actualizaciones se instalen encima de la versión anterior, crea un almacén de claves propio una sola vez:
 
