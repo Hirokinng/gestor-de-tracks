@@ -38,6 +38,40 @@ Adaptación a móvil (.NET MAUI, MVVM) de [Gestor de Tracks](https://github.com/
 
 Diferencias deliberadas: filtrar o guardar no detiene el audio (el reproductor es independiente de la lista), al pasar la app a segundo plano se pausa, y la biblioteca del teléfono es independiente de la del escritorio. La base de datos usa el **mismo esquema** que el escritorio (`pistas.sqlite` con las tablas `pistas` y `generos`, audios en `uploads/`). Por eso la app puede abrir una biblioteca copiada del escritorio, pero no incluye una función para importarla.
 
+## Descargar el APK
+
+[**Descargar Gestor de Tracks móvil 1.0.0 para Android (.apk)**](https://github.com/Hirokinng/gestor-de-tracks/releases/download/movil-v1.0.0/Gestor.de.Tracks-1.0.0.apk). Los pasos de instalación están en el [README principal](../README.md#versión-móvil-android).
+
+## Generar y publicar el APK
+
+El flujo [`.github/workflows/android.yml`](../.github/workflows/android.yml) sigue estos pasos:
+
+1. Instala la carga de trabajo `maui-android`.
+2. Ejecuta las comprobaciones de lógica.
+3. Compila el APK en Release.
+4. Lo instala y abre en un emulador Android 14 para confirmar que arranca sin cerrarse.
+
+En cada push a `mejora/app-movil` que toque `movil/**`, el APK queda como artefacto del run. Para publicar una versión:
+
+1. Sube `ApplicationDisplayVersion` y `ApplicationVersion` en `Gestor de tracks movil.csproj`.
+2. Actualiza el enlace de descarga de este README y del principal.
+3. Crea y sube la etiqueta `movil-vX.Y.Z`, con la misma versión. El flujo publica el APK y su `SHA256SUMS` en GitHub Releases como versión de pruebas.
+
+**Firma.** Sin secretos configurados, el APK se firma con una clave de depuración, distinta en cada compilación. Para que las actualizaciones se instalen encima de la versión anterior, crea un almacén de claves propio una sola vez:
+
+```bash
+keytool -genkeypair -v -keystore gestor.keystore -alias gestor -keyalg RSA -keysize 2048 -validity 10000
+```
+
+Guárdalo fuera del repositorio. Después añade estos secretos en **Settings → Secrets and variables → Actions**:
+
+- `ANDROID_KEYSTORE_BASE64`: el archivo en base64.
+- `ANDROID_KEYSTORE_PASSWORD`.
+- `ANDROID_KEY_ALIAS`.
+- `ANDROID_KEY_PASSWORD`.
+
+A partir de ahí, todas las versiones se firman con esa clave.
+
 ## Abrir y ejecutar
 
 1. Abre `Gestor de tracks movil.sln` en Visual Studio 2022 con la carga de trabajo de .NET MAUI. `global.json` selecciona el SDK 9.0.318, que compila los destinos .NET 8 del proyecto.
