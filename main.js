@@ -1,4 +1,4 @@
-const { app, BrowserWindow, dialog } = require('electron');
+const { app, BrowserWindow, dialog, session, shell } = require('electron');
 const path = require('node:path');
 const fs = require('node:fs');
 const { directorioDatos } = require('./storage');
@@ -17,17 +17,39 @@ let server;
 let win;
 let baseURL;
 
+// Solo se delegan al navegador predeterminado los enlaces http(s) válidos.
+function abrirEnNavegador(url) {
+    try {
+        const { protocol } = new URL(url);
+        if (protocol === 'https:' || protocol === 'http:') shell.openExternal(url).catch(error => log(error.message));
+    } catch { /* URL inválida: se ignora. */ }
+}
+
 async function crearVentana() {
     win = new BrowserWindow({
         width: 1200, height: 800,
         title: 'Gestor de Tracks',
         icon: path.join(__dirname, 'public', 'icon.ico'),
-        webPreferences: { nodeIntegration: false, contextIsolation: true }
+        webPreferences: {
+            nodeIntegration: false, contextIsolation: true, sandbox: true, webSecurity: true,
+            allowRunningInsecureContent: false, experimentalFeatures: false, webviewTag: false,
+            enableBlockingOfInsecureContent: true, spellcheck: false
+        }
     });
-    win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
-    win.webContents.on('will-navigate', (event, url) => {
-        if (!url.startsWith(baseURL + '/')) event.preventDefault();
+    win.setMenuBarVisibility(false);
+    win.webContents.setWindowOpenHandler(({ url }) => {
+        abrirEnNavegador(url);
+        return { action: 'deny' };
     });
+    const bloquearNavegacion = (event, url) => {
+        if (url !== baseURL && !url.startsWith(baseURL + '/')) {
+            event.preventDefault();
+            abrirEnNavegador(url);
+        }
+    };
+    win.webContents.on('will-navigate', bloquearNavegacion);
+    win.webContents.on('will-redirect', bloquearNavegacion);
+    win.webContents.on('will-attach-webview', event => event.preventDefault());
     await win.loadURL(baseURL);
 }
 
@@ -41,6 +63,9 @@ if (!app.requestSingleInstanceLock()) {
         win.focus();
     });
     app.whenReady().then(async () => {
+        // La aplicación no necesita permisos del navegador (cámara, micrófono, ubicación, etc.).
+        session.defaultSession.setPermissionRequestHandler((_contenido, _permiso, devolver) => devolver(false));
+        session.defaultSession.setPermissionCheckHandler(() => false);
         try {
             server = iniciarServidor({ dataDir });
             await new Promise((resolve, reject) => {
@@ -58,6 +83,9 @@ if (!app.requestSingleInstanceLock()) {
     });
     app.on('activate', () => {
         if (baseURL && BrowserWindow.getAllWindows().length === 0) crearVentana().catch(error => log(error.message));
+    });
+    app.on('web-contents-created', (_evento, contenido) => {
+        contenido.on('will-attach-webview', evento => evento.preventDefault());
     });
     app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });
     app.on('will-quit', () => { server?.close(); });

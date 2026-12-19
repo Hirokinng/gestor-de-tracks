@@ -114,7 +114,7 @@ El instalador generado se puede copiar a otro equipo Windows para instalar la ap
 | --- | --- |
 | `npm start` | Abrir la aplicación de escritorio con Electron |
 | `npm run dev` | Iniciar el servidor local para navegador |
-| `npm run test:api` | Probar validación, SQLite, audios, reinicios y aislamiento entre bibliotecas |
+| `npm run test:api` | Probar validación, SQLite, audios, reinicios, aislamiento entre bibliotecas y protecciones de seguridad |
 | `npm run test:ui` | Probar la interfaz en Electron con una API simulada y sin peticiones externas |
 | `npm run build` | Generar el instalador de Windows con electron-builder |
 | `npm run verify:release` | Verificar que la versión, el instalador y su enlace de descarga en README coincidan |
@@ -153,6 +153,13 @@ La aplicación de escritorio inicia su API local automáticamente. El modo naveg
 | `DELETE` | `/api/pistas/:id` | Eliminar una pista y su copia de audio |
 
 `titulo` es opcional; al omitirse o quedar vacío en una pista nueva se toma el nombre original del archivo adjunto o **Sin título** si no hay audio. `nombreAudio` es un metadato gestionado por el servidor y no un campo editable de la solicitud. Los campos de entrada son `titulo`, `artista`, `genero`, `fase`, `calificacion` y `comentario`. Para adjuntar audio, envía `multipart/form-data` con el campo `archivoAudio`. Las operaciones sin archivo también aceptan JSON.
+
+### Seguridad de la API local
+
+- El servidor escucha solo en `127.0.0.1` y rechaza (403) solicitudes cuyo `Host` u `Origin` no sean el propio servidor local, lo que impide que otros sitios web o un ataque de DNS rebinding usen la API.
+- Solo se aceptan audios (MP3, WAV, FLAC, OGG, OPUS, M4A, AAC, AIFF, WMA, WebM/MP4 de audio) de hasta 200 MB; puedes cambiar el límite con la variable `GESTOR_MAX_AUDIO_MB`. Los archivos se guardan con un nombre generado, nunca con la ruta enviada por el cliente.
+- Las solicitudes JSON se limitan a 100 KB; título, artista y género a 200 caracteres y el comentario a 5000.
+- La interfaz se sirve con una política CSP estricta (sin scripts en línea) y en Electron la ventana usa `sandbox`, aislamiento de contexto y bloquea la navegación externa; los enlaces `http(s)` se abren en el navegador predeterminado.
 
 ## Datos y documentación
 
