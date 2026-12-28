@@ -8,7 +8,7 @@
     "dev": "node server.js",
     "build": "electron-builder --win",
     "verify:release": "node scripts/verificar-version.cjs",
-    "test:api": "node tests/api.cjs && node tests/generos.cjs",
+    "test:api": "node tests/api.cjs && node tests/generos.cjs && node tests/seguridad.cjs",
     "test:ui": "electron --no-sandbox tests/ui.cjs && electron --no-sandbox tests/generos-ui.cjs",
     "test:desktop": "electron --no-sandbox tests/desktop.cjs"
   },

@@ -114,9 +114,9 @@ function renderizarPistas(pistas) {
                     <p class="comentario text-muted small text-truncate mt-2"></p>
                 </div>
                 <div class="card-footer bg-transparent border-top border-secondary d-flex flex-wrap gap-2">
-                    <button type="button" class="btn btn-sm btn-outline-light" onclick="verDetalle(this.closest('[data-pista]').dataset.pista)">Ver detalles</button>
-                    <button type="button" class="btn btn-sm btn-outline-light" onclick="abrirModalEdicion(this.closest('[data-pista]').dataset.pista)">Editar</button>
-                    <button type="button" class="btn btn-sm btn-outline-danger ms-auto" onclick="prepararEliminar(this.closest('[data-pista]').dataset.pista)">Eliminar</button>
+                    <button type="button" class="btn btn-sm btn-outline-light" data-accion="verDetalle">Ver detalles</button>
+                    <button type="button" class="btn btn-sm btn-outline-light" data-accion="abrirModalEdicion">Editar</button>
+                    <button type="button" class="btn btn-sm btn-outline-danger ms-auto" data-accion="prepararEliminar">Eliminar</button>
                 </div>
             </article>`;
         for (const [selector, texto] of [
