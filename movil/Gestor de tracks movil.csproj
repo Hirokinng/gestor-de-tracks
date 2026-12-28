@@ -30,7 +30,7 @@
 		<ApplicationId>com.hirokinng.gestordetracksmovil</ApplicationId>
 
 		<!-- Versions -->
-		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+		<ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
 		<ApplicationVersion>1</ApplicationVersion>
 
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">12.2</SupportedOSPlatformVersion>
@@ -82,6 +82,10 @@
 		<!-- Biblioteca local en SQLite, como pistas.sqlite del programa de escritorio. -->
 		<PackageReference Include="sqlite-net-pcl" Version="1.9.172" />
 		<PackageReference Include="SQLitePCLRaw.bundle_green" Version="2.1.10" />
+		<!-- La versión 2.1.10 incluye un SQLite vulnerable (GHSA-2m69-gcr7-jv3q / CVE-2025-6965); desde 2.1.12 se distribuye SQLite 3.53.3.
+		     En Android el binario nativo procede del paquete .android. -->
+		<PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.14" />
+		<PackageReference Include="SQLitePCLRaw.lib.e_sqlite3.android" Version="2.1.14" Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'" />
 	</ItemGroup>
 
 </Project>
